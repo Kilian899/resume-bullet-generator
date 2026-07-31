@@ -1,25 +1,24 @@
-/*
-Replace the two values below with the same Supabase Project URL and
-publishable/anon key from your current working supabase.js file.
+(() => {
+    const config = window.RESUME_AI_CONFIG;
 
-A publishable or legacy anon key is safe to use here when RLS is enabled.
-Never put a Supabase secret key or service_role key in this browser file.
-*/
+    if (!config) {
+        throw new Error("ResumeAI configuration was not loaded.");
+    }
 
-const SUPABASE_URL = "https://wervqvmbsdzkllbeerej.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndlcnZxdm1ic2R6a2xsYmVlcmVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMzMxMzQsImV4cCI6MjEwMDkwOTEzNH0.t2PHJT2Om1U-4mpwgN1Jl7gHANpLvQPQFKsup1nr2iw";
+    if (!window.supabase?.createClient) {
+        throw new Error("The Supabase browser library was not loaded.");
+    }
 
-if (
-    SUPABASE_URL.includes("PASTE_") ||
-    SUPABASE_PUBLISHABLE_KEY.includes("PASTE_")
-) {
-    console.warn(
-        "ResumeAI: Add your Supabase URL and publishable key to supabase.js."
+    window.supabaseClient = window.supabase.createClient(
+        config.SUPABASE_URL,
+        config.SUPABASE_PUBLISHABLE_KEY,
+        {
+            auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true,
+                flowType: "pkce"
+            }
+        }
     );
-}
-
-window.supabaseClient = supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
+})();

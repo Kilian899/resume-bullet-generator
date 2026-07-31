@@ -13,7 +13,10 @@
     --accent-dark: #115e59;
     --accent-soft: #ccfbf1;
     --danger: #b91c1c;
+    --danger-dark: #991b1b;
+    --danger-soft: #fef2f2;
     --success: #15803d;
+    --warning: #a16207;
     --shadow: 0 20px 60px rgba(15, 23, 42, 0.10);
     --radius-large: 24px;
     --radius-medium: 15px;
@@ -87,7 +90,8 @@ button {
 }
 
 .account-button {
-    padding: 10px 16px;
+    min-height: 40px;
+    padding: 8px 15px;
     border: 1px solid rgba(79, 70, 229, 0.22);
     border-radius: 999px;
     background: var(--surface-solid);
@@ -169,6 +173,10 @@ button {
     margin-left: auto;
 }
 
+.recovery-card {
+    border-color: rgba(79, 70, 229, 0.35);
+}
+
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -212,8 +220,8 @@ textarea {
 
 input,
 select {
-    min-height: 48px;
-    padding: 11px 13px;
+    min-height: 46px;
+    padding: 10px 13px;
 }
 
 textarea {
@@ -231,16 +239,17 @@ textarea:focus {
 }
 
 .auth-actions,
-.generator-actions {
+.generator-actions,
+.settings-actions {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
 }
 
 .button {
-    min-height: 46px;
-    padding: 11px 18px;
+    min-height: 42px;
+    padding: 9px 15px;
     border-radius: var(--radius-small);
     font-weight: 800;
     cursor: pointer;
@@ -289,10 +298,43 @@ textarea:focus {
     background: var(--accent-dark);
 }
 
+.button-danger {
+    border: 1px solid var(--danger);
+    background: var(--danger);
+    color: #ffffff;
+}
+
+.button-danger:hover:not(:disabled) {
+    background: var(--danger-dark);
+}
+
 .button-small {
-    min-height: 40px;
-    padding: 8px 13px;
-    font-size: 0.88rem;
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 0.86rem;
+}
+
+.text-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+}
+
+.text-button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--primary-dark);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.text-button:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
 }
 
 .status-message {
@@ -300,6 +342,11 @@ textarea:focus {
     min-height: 23px;
     margin: 0;
     font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+.compact-message {
+    min-height: 0;
 }
 
 .status-message.success {
@@ -308,6 +355,10 @@ textarea:focus {
 
 .status-message.error {
     color: var(--danger);
+}
+
+.status-message.warning {
+    color: var(--warning);
 }
 
 .generator-card {
@@ -332,7 +383,9 @@ textarea:focus {
 
 .result-actions {
     display: flex;
-    gap: 9px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
 }
 
 .result-output {
@@ -418,10 +471,11 @@ textarea:focus {
     top: 0;
     right: 0;
     z-index: 1001;
-    width: min(410px, 100%);
+    width: min(470px, 100%);
     height: 100dvh;
     padding: 28px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--surface-solid);
     box-shadow: -24px 0 70px rgba(15, 23, 42, 0.22);
     transform: translateX(104%);
@@ -446,8 +500,8 @@ body.sidebar-open {
 
 .close-sidebar-button {
     flex: 0 0 auto;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -457,8 +511,7 @@ body.sidebar-open {
     background: #f8fafc;
     color: #334155;
     font-family: Arial, sans-serif;
-    font-size: 25px;
-    font-weight: 400;
+    font-size: 24px;
     line-height: 1;
     cursor: pointer;
 }
@@ -467,15 +520,25 @@ body.sidebar-open {
     background: #eef2f7;
 }
 
-.plan-badge {
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.plan-badge,
+.verification-badge {
     display: inline-flex;
-    margin-bottom: 20px;
-    padding: 7px 12px;
+    padding: 6px 11px;
     border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 850;
+}
+
+.plan-badge {
     background: var(--primary-soft);
     color: var(--primary-dark);
-    font-size: 0.84rem;
-    font-weight: 850;
 }
 
 .plan-badge.pro {
@@ -483,13 +546,23 @@ body.sidebar-open {
     color: var(--accent-dark);
 }
 
+.verification-badge {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.verification-badge.verified {
+    background: #dcfce7;
+    color: #166534;
+}
+
 .profile-details {
     display: grid;
-    gap: 12px;
+    gap: 10px;
 }
 
 .profile-item {
-    padding: 15px;
+    padding: 14px;
     border: 1px solid var(--border);
     border-radius: var(--radius-small);
     background: #f8fafc;
@@ -510,24 +583,38 @@ body.sidebar-open {
     overflow-wrap: anywhere;
 }
 
-.upgrade-box {
+.settings-card {
     display: grid;
-    gap: 11px;
-    margin-top: 22px;
-    padding: 18px;
-    border: 1px solid rgba(15, 118, 110, 0.22);
+    gap: 12px;
+    margin-top: 18px;
+    padding: 17px;
+    border: 1px solid var(--border);
     border-radius: var(--radius-medium);
-    background: rgba(204, 251, 241, 0.32);
+    background: #ffffff;
 }
 
-.upgrade-box h3,
-.upgrade-box p {
+.settings-card h3,
+.settings-card p {
     margin: 0;
 }
 
-.upgrade-box p {
+.settings-card p {
     color: var(--muted);
-    font-size: 0.91rem;
+    font-size: 0.9rem;
+}
+
+.settings-card .button {
+    justify-self: start;
+}
+
+.upgrade-box {
+    border-color: rgba(15, 118, 110, 0.22);
+    background: rgba(204, 251, 241, 0.32);
+}
+
+.danger-card {
+    border-color: rgba(185, 28, 28, 0.24);
+    background: var(--danger-soft);
 }
 
 .sidebar-logout {
@@ -578,14 +665,17 @@ body.sidebar-open {
     }
 
     .auth-actions,
-    .generator-actions {
+    .generator-actions,
+    .settings-actions {
         grid-column: auto;
         flex-direction: column;
     }
 
     .auth-actions .button,
-    .generator-actions .button {
+    .generator-actions .button,
+    .settings-actions .button {
         width: 100%;
+        flex: 0 0 auto;
     }
 
     .result-header {
@@ -594,10 +684,11 @@ body.sidebar-open {
 
     .result-actions {
         width: 100%;
+        justify-content: flex-start;
     }
 
     .result-actions .button {
-        flex: 1;
+        flex: 1 1 auto;
     }
 }
 
@@ -611,16 +702,40 @@ body.sidebar-open {
     }
 
     .account-button {
-        padding: 9px 12px;
-        font-size: 0.88rem;
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 0.86rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 13vw, 3.2rem);
     }
 
     .card {
-        padding: 20px;
+        padding: 19px;
         border-radius: 18px;
     }
 
+    .button {
+        min-height: 40px;
+        padding: 8px 12px;
+        line-height: 1.2;
+    }
+
+    input,
+    select {
+        min-height: 44px;
+    }
+
     .account-sidebar {
-        padding: 22px;
+        padding: 20px 16px 32px;
+    }
+
+    .settings-card {
+        padding: 15px;
+    }
+
+    .result-actions .button {
+        flex: 1 1 42%;
     }
 }
