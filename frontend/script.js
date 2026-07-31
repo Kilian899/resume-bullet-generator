@@ -1,4 +1,4 @@
-const RESUME_AI_API_URL = "http://localhost:3000";
+const RESUME_AI_API_URL = "https://resumeai-backend-ch82.onrender.com";
 
 const generatorElements = {
     job: document.getElementById("job"),
